@@ -1,0 +1,76 @@
+/* Corner shapes that grow to fill the card, adapted from the Uiverse card by
+   eslam-hany. The only motion on this card: the two shapes and their corners,
+   0.5s, in and out. Names are scoped by the CSS module. */
+
+.card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 40px;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.card::before,
+.card::after {
+  position: absolute;
+  content: "";
+  width: 20%;
+  height: 20%;
+  background-color: var(--partner-fill);
+  transition: all 0.5s;
+}
+
+/* Top corner. Logical insets mirror it under RTL, so it sits at the reading
+   edge in both directions. */
+.card::before {
+  top: 0;
+  inset-inline-end: 0;
+  border-start-end-radius: 40px;
+  border-end-start-radius: 100%;
+}
+
+/* Bottom corner, on the opposite side. */
+.card::after {
+  bottom: 0;
+  inset-inline-start: 0;
+  border-start-end-radius: 100%;
+  border-end-start-radius: 40px;
+}
+
+/* Desktop hover only, so a touch device cannot leave a card open by itself. */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover::before,
+  .card:hover::after {
+    width: 100%;
+    height: 100%;
+    border-radius: 40px;
+  }
+}
+
+/* Tapped open on a phone: instant, no animation. */
+.cardOpen::before,
+.cardOpen::after {
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  transition: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .card::after {
+    transition: none;
+  }
+}

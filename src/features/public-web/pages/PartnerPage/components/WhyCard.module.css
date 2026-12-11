@@ -1,0 +1,114 @@
+/* Bar that grows across the card, adapted from the Uiverse card by gharsh11032000.
+   A 5px gradient strip sits on the trailing edge at rest and widens to the whole
+   card on hover, in 0.5s with the source's easing. Names are scoped by the module. */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 40px;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* The strip. It sits on the physical right edge in both directions and grows
+   leftward as it widens. */
+.fill {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--why-gradient);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 0;
+}
+
+.card:hover .fill,
+.card:focus-visible .fill,
+.cardOpen .fill {
+  width: 100%;
+}
+
+.card:hover,
+.card:focus-visible,
+.cardOpen {
+  box-shadow: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tile {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  background-color: rgba(133, 77, 14, 0.1);
+  color: #854d0e;
+  transition: background-color 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    color 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card:hover .tile,
+.card:focus-visible .tile,
+.cardOpen .tile {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #f7f1e7;
+}
+
+.title {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #3d2b1f;
+  margin-bottom: 1rem;
+  font-family: var(--font-cairo, inherit);
+  transition: color 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card:hover .title,
+.card:focus-visible .title,
+.cardOpen .title {
+  color: #f7f1e7;
+}
+
+.desc {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  font-weight: 500;
+  color: #4b5563;
+  max-width: 280px;
+  font-family: var(--font-cairo, inherit);
+  transition: color 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card:hover .desc,
+.card:focus-visible .desc,
+.cardOpen .desc {
+  color: rgba(247, 241, 231, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .fill,
+  .tile,
+  .title,
+  .desc {
+    transition: none;
+  }
+}

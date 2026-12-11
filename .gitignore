@@ -1,0 +1,8 @@
+node_modules
+.next
+.next-dev
+out
+dist
+tsconfig.tsbuildinfo
+.env*
+.DS_Store
